@@ -11,6 +11,28 @@
 [ -f /etc/profile.d/puppet-agent.sh ] && . /etc/profile.d/puppet-agent.sh
 
 <% end -%>
+# Runs showing the diff must have --no-report added since the diff can contain
+# secrets which would end up in PuppetDB and be visible in Puppetboard.
+# We also don't want anything applied without a report, so --show_diff must
+# always be used with --noop.
+NOOP=0
+SHOW_DIFF=0
+for arg in <%= @puppet_extra_opts %> "$@"; do
+  case "$arg" in
+    --noop) NOOP=1 ;;
+    --show_diff|--show-diff) SHOW_DIFF=1 ;;
+  esac
+done
+EXTRA_ARGS=()
+if [ $SHOW_DIFF -eq 1 ]; then
+  if [ $NOOP -eq 0 ]; then
+    echo "ERROR: --show_diff requires --noop" >&2
+    exit 1
+  fi
+  # Last on the command line, so that it overrides any --report
+  EXTRA_ARGS+=(--no-report)
+fi
+
 exec puppet agent \
   --no-usecacheonfailure \
   --logdest=<%= @puppet_log %> ${CONSOLE} \
@@ -20,5 +42,5 @@ exec puppet agent \
   --onetime \
   --no-daemonize \
   --waitforcert 0 \
-  --no-noop $@
+  --no-noop "$@" "${EXTRA_ARGS[@]}"
 
