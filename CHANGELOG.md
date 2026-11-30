@@ -1,3 +1,6 @@
+#### 2026-11-30 - 1.0.4
+* Update repuppet to prevent diff leaking in reports.
+
 #### 2025-02-04 - 1.0.3
 * Remove legacy facts usage.
 
