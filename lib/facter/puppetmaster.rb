@@ -10,7 +10,7 @@ binaries = [
 ]
 
 binaries.each do |filename|
-  if File.exists?(filename)
+  if File.exist?(filename)
     Facter.add('puppet_puppetmaster') { setcode { true } }
     Facter.add('puppet_puppetmaster_version') do
       setcode do
