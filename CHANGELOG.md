@@ -1,4 +1,5 @@
 * Update deprecated File.exists?.
+* Update obsolescent egrep to grep -E.
 
 #### 2026-11-30 - 1.0.4
 * Update repuppet to prevent diff leaking in reports.
